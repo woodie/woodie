@@ -232,6 +232,16 @@ branch by default, not `main`.
 
 ## Pushing
 
+**Update (2026-10-21), for sessions with network access (the Claude Code
+app):** ask "Can I push this?" and, after a yes, run the push yourself.
+Woodie prefers that to being handed a block of commands: "In many cases,
+that's better than me pasting a lot of commands I'm not reading
+carefully." The rule underneath is unchanged: never push, open a PR or
+issue, push a tag, delete a remote branch, or deploy without a yes in that
+turn, and a yes for one push doesn't carry over to the next ("I just like
+to assume that I am aware what is getting pushed"). The hand-off pattern
+below still applies where there's no network.
+
 Claude commits freely once changes are ready, but doesn't run `git push`
 (or anything else that touches a remote — opening PRs, pushing tags) without
 being asked. Committing is local and easy to undo; pushing isn't, so it stays
@@ -436,6 +446,46 @@ current keyring, a fresh Central Portal user token) -- never reading it
 back, and never by rebuilding a local `gradle.properties`.
 Woodie's `GRADLE_PROPERTIES_RECOVERY.md` notes describe the local-file setup
 and predate this.
+
+## App Engine sites deploy from GitHub Actions too
+
+Since 2026-10-21, Woodie's App Engine sites deploy on every push to their
+default branch: **merging is deploying**, so the default branch is always
+what's live. (Woodie: "having the push and deploy separate could lead to
+confusion.") Don't deploy by hand.
+
+| Repo | Project | Workflow |
+|---|---|---|
+| next-caltrain-react | `next-caltrain-app` | `ci.yml` (checks PRs, deploys `main`), plus its schedule workflows |
+| netpress | `outgoing-netpress` | `deploy.yml` (check, build, deploy) |
+| johnwoodell | `johnwoodell` | `deploy.yml` |
+| liamwoodell | `liamwoodell` | `deploy.yml` (on `master`) |
+
+next-caltrain-pwa still deploys by hand: it serves the production
+schedule feed, so switching it is Woodie's call.
+
+**No keys anywhere: Workload Identity Federation.** One shared pool,
+`projects/1061341448976/locations/global/workloadIdentityPools/github/providers/github`,
+in project `next-caltrain-feed` (which exists only for this now), trusts
+GitHub's identity tokens from repos owned by `woodie`. Each project has a
+deploy-only `github-deploy@<project>.iam.gserviceaccount.com` with
+`roles/appengine.appAdmin`, `roles/cloudbuild.builds.editor`,
+`roles/storage.admin`, `roles/iam.serviceAccountUser` on
+`<project>@appspot.gserviceaccount.com`, and `roles/iam.workloadIdentityUser`
+for `principalSet://iam.googleapis.com/<pool>/attribute.repository/woodie/<repo>`
+(one grant per repo it trusts). Workflows name the provider and account
+directly, since neither is a secret, then use
+`google-github-actions/auth@v2` and `setup-gcloud@v2`.
+
+**Adding a site** (e.g. `dem-mailer-2028p` on `smcdems-endorsements`):
+create that project's `github-deploy` account and grants (or just the repo
+grant, if the account exists), and copy a `deploy.yml`. Re-read the
+policies afterwards: a grant right after creating the account can fail
+with "does not exist", and two quick grants on the same account can drop
+one, both found setting these up.
+
+**Keep `.gcloudignore` honest:** a CI checkout has `node_modules`, and
+netpress was uploading its own on every deploy until it was excluded.
 
 ## Remote/embedded shells
 
