@@ -466,9 +466,8 @@ schedule feed, so switching it is Woodie's call.
 
 **No keys anywhere: Workload Identity Federation.** One shared pool,
 `projects/755408181451/locations/global/workloadIdentityPools/github/providers/github`,
-in project `outgoing-netpress` ("netpress site and keys"; moved there from
-next-caltrain-feed on 2026-10-21 to free a project), trusts
-GitHub's identity tokens from repos owned by `woodie`. Each project has a
+in project `outgoing-netpress` ("netpress site and keys"), trusts GitHub's
+identity tokens from repos owned by `woodie`. Each project has a
 deploy-only `github-deploy@<project>.iam.gserviceaccount.com` with
 `roles/appengine.appAdmin`, `roles/cloudbuild.builds.editor`,
 `roles/storage.admin`, `roles/iam.serviceAccountUser` on
