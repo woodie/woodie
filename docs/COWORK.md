@@ -442,8 +442,12 @@ not a command run on whatever Mac is current:
   a pending invite": cancel it on the package's Settings tab, then invite
   again. Hit 2026-10-23, when the first invitations to
   `woodie@netpress.com` never arrived.
-- Go and Swift publish from the tag alone. The Ruby gem has no publish
-  workflow yet -- `gem push` still runs from Woodie's Mac.
+- Go and Swift *packages* publish from the tag alone. The Ruby gem has no
+  publish workflow yet -- `gem push` still runs from Woodie's Mac.
+- Apps are the exception: next-caltrain-swift uploads to App Store Connect
+  from Woodie's Mac (`xcodebuild` with the Apple account signed into
+  Xcode, no secrets; see its `docs/RELEASE.md`), and its CI only builds
+  and tests.
 
 So a Gradle repo's release hand-off ends at pushing the tag, then checking
 the workflow run. Never hand off a local `./gradlew publishToMavenCentral`
