@@ -430,12 +430,18 @@ not a command run on whatever Mac is current:
 - `kotidy`: same pattern, Gradle Plugin Portal (`GRADLE_PUBLISH_KEY`/
   `GRADLE_PUBLISH_SECRET`).
 - `humane-ts`, `penultimate`: a `v*` tag runs `ci.yml`'s `publish` job
-  (npm trusted publishing over OIDC, no stored token). Both packages belong
-  to the `mrjw` npm account, created 2026-10-18 while Woodie's original
-  npm account stays locked; if that one is recovered, add it to each
-  package with `npm owner add`. A new npm package's first publish still
-  runs from Woodie's Mac, because npm only lets a trusted publisher be
-  configured on a package that already exists.
+  (npm trusted publishing over OIDC, no stored token). Both packages are
+  owned by `johnwoodell` (Woodie's main npm account, linked to GitHub,
+  recovered 2026-10-23) and `mrjw` (created 2026-10-18 while
+  `johnwoodell` was locked, kept as a backup). A new npm package's first
+  publish still runs from Woodie's Mac, because npm only lets a trusted
+  publisher be configured on a package that already exists.
+  Adding an owner, from the website or `npm owner add`, only sends an
+  email invitation, which the new owner must accept. An undelivered one
+  stays pending and blocks `npm owner add` with "409 ... User already has
+  a pending invite": cancel it on the package's Settings tab, then invite
+  again. Hit 2026-10-23, when the first invitations to
+  `woodie@netpress.com` never arrived.
 - Go and Swift publish from the tag alone. The Ruby gem has no publish
   workflow yet -- `gem push` still runs from Woodie's Mac.
 
