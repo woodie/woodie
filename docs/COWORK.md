@@ -271,6 +271,22 @@ tests and push") — and even then, gate it with `&&` after the check rather
 than as its own sequential line, per the reasoning above (a bare next line
 runs regardless of whether the check passed).
 
+## Review Markdown before pushing
+
+Before asking to push a commit that changes Markdown (READMEs, `docs/*.md`), render it with
+`~/workspace/bin/mdpreview` and let Woodie look first (2026-11-17). Run it inside the repo, naming the
+changed files, or nothing for every `docs/*.md`:
+
+```
+~/workspace/bin/mdpreview docs/GIS_DATA.md README.md
+```
+
+It sends each file to GitHub's own Markdown renderer (`gh api markdown`, with the repo as context), wraps the
+result in GitHub's stylesheet, writes `/tmp/mdpreview/<name>.html`, rewrites links between `.md` files to
+the local previews, and opens the first page in Chrome. So the preview matches what GitHub will show, from a
+plain `file://` page. It needs the network, Mermaid shows as a code block, and the text goes to GitHub only to
+be rendered. Don't install a wiki server (Gollum) or other tools for this.
+
 ## Tagging releases
 
 Verify before tagging, every time — this account has a documented history of
