@@ -482,6 +482,9 @@ and predate this.
 
 ## App Engine sites deploy from GitHub Actions too
 
+Static sites go on GitHub Pages, which is free. Use App Engine only when a site needs a backend, OAuth sign-in or
+IAP (Woodie, 2026-11-28).
+
 Since 2026-10-21, Woodie's App Engine sites deploy on every push to their
 default branch: **merging is deploying**, so the default branch is always
 what's live. (Woodie: "having the push and deploy separate could lead to
