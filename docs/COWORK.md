@@ -490,12 +490,17 @@ confusion.") Don't deploy by hand.
 | Repo | Project | Workflow |
 |---|---|---|
 | next-caltrain-react | `next-caltrain-app` | `ci.yml` (checks PRs, deploys `main`), plus its schedule workflows |
-| netpress | `outgoing-netpress` | `deploy.yml` (check, build, deploy) |
 | johnwoodell | `johnwoodell` | `deploy.yml` |
 | liamwoodell | `liamwoodell` | `deploy.yml` (on `master`) |
 
 next-caltrain-pwa still deploys by hand: it serves the production
 schedule feed, so switching it is Woodie's call.
+
+**netpress is not an App Engine site.** It moved to GitHub Pages
+(`9f18cf2`), and its App Engine files were removed 2026-11-28. Its old
+project, `outgoing-netpress` ("netpress site and keys"), stays: it holds
+the shared Workload Identity pool below, so every site above deploys
+through it. Never delete that project or treat it as the netpress host.
 
 **No keys anywhere: Workload Identity Federation.** One shared pool,
 `projects/755408181451/locations/global/workloadIdentityPools/github/providers/github`,
@@ -517,8 +522,8 @@ policies afterwards: a grant right after creating the account can fail
 with "does not exist", and two quick grants on the same account can drop
 one, both found setting these up.
 
-**Keep `.gcloudignore` honest:** a CI checkout has `node_modules`, and
-netpress was uploading its own on every deploy until it was excluded.
+**Keep `.gcloudignore` honest:** a CI checkout has `node_modules`, which
+netpress uploaded on every deploy (back on App Engine) until it was excluded.
 
 ## Remote/embedded shells
 
