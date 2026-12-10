@@ -87,12 +87,16 @@ Coordinates that don't mention GitHub stay the same: the Maven group
 - **Check the next tag's publish job.** It's the first real test of the
   organization secrets or the new trusted publisher.
 
+## What stays under woodie
+
+The scan-server family stays put: lambada, scandalous, Zouk, Huck and
+`homebrew-zouk`. They're built for Woodie's own family, not for handing
+off, and staying also keeps the tap name (`brew tap woodie/zouk`) the
+family already uses. They still get the consumer updates above whenever a
+library they use moves.
+
 ## Still to decide
 
-- **Apps.** Should zouk, huck and `homebrew-zouk` move too? The org's
-  description is "Cross-platform development and testing tools", which
-  fits the libraries better than the apps. Moving `homebrew-zouk` also
-  changes the tap name users type (`brew tap woodie/zouk`).
 - **The netpress site** says humane (Go) is used by lambada. Lambada's
   `go.mod` doesn't require it (its scan page uses humane-ts instead), so
   that card's text may need fixing.
