@@ -528,6 +528,27 @@ one, both found setting these up.
 **Keep `.gcloudignore` honest:** a CI checkout has `node_modules`, which
 netpress uploaded on every deploy (back on App Engine) until it was excluded.
 
+## The NetpressLabs GitHub org
+
+Woodie created [NetpressLabs](https://github.com/NetpressLabs) on
+2026-12-10, on GitHub's personal plan rather than the Corporate Terms, as
+the future home of the libraries and testing tools. It has two jobs: a
+package that gets traction can be handed to a new maintainer as an org or
+repo owner, and the name is held before someone else takes it. The plain
+`netpress` login belongs to an unrelated Brazilian agency (dormant since
+2016), so it was never an option.
+
+It has no repos yet. The same day's survey found no outside users of any
+package, so moving now costs only Woodie's own repos.
+[`docs/NETPRESSLABS.md`](NETPRESSLABS.md) has the repo-by-repo plan. Still
+to do in the org's settings: verify netpress.com, require 2FA, and
+optionally add a `.github` profile README.
+
+Tech work keeps moving to netpress (site and keys), and the private
+johnwoodell repo stays focused on politics each election season. That
+repo stays private and on App Engine, since free GitHub Pages needs a
+public repo.
+
 ## Remote/embedded shells
 
 `touch -d "N minutes ago"` (and similar natural-language relative dates) is
