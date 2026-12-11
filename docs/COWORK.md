@@ -483,7 +483,8 @@ and predate this.
 ## App Engine sites deploy from GitHub Actions too
 
 Static sites go on GitHub Pages, which is free. Use App Engine only when a site needs a backend, OAuth sign-in or
-IAP (Woodie, 2026-11-28).
+IAP (Woodie, 2026-11-28), or when even its past versions must stay private: free Pages needs a public repo, and
+that repo shows every past version of the site (2026-12-10).
 
 Since 2026-10-21, Woodie's App Engine sites deploy on every push to their
 default branch: **merging is deploying**, so the default branch is always
@@ -518,7 +519,7 @@ for `principalSet://iam.googleapis.com/<pool>/attribute.repository/woodie/<repo>
 directly, since neither is a secret, then use
 `google-github-actions/auth@v2` and `setup-gcloud@v2`.
 
-**Adding a site** (e.g. `dem-mailer-2028p` on `smcdems-endorsements`):
+**Adding a site:**
 create that project's `github-deploy` account and grants (or just the repo
 grant, if the account exists), and copy a `deploy.yml`. Re-read the
 policies afterwards: a grant right after creating the account can fail
