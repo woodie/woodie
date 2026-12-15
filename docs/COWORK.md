@@ -539,10 +539,11 @@ repo owner, and the name is held before someone else takes it. The plain
 `netpress` login belongs to an unrelated Brazilian agency (dormant since
 2016), so it was never an option.
 
-It has no repos yet. The same day's survey found no outside users of any
-package, so moving now costs only Woodie's own repos.
-[`docs/NETPRESSLABS.md`](NETPRESSLABS.md) has the repo-by-repo plan. Still
-to do in the org's settings: verify netpress.com, require 2FA, and
+Its first repo is next-caltrain-pwa, moved 2026-12-15. The 2026-12-10
+survey found no outside users of any package, so moving now costs only
+Woodie's own repos. [`docs/NETPRESSLABS.md`](NETPRESSLABS.md) has the
+repo-by-repo plan. The netpress.com domain is verified. Still to do in the org's
+settings: require 2FA, and
 optionally add a `.github` profile README.
 
 Tech work keeps moving to netpress (site and keys), and the private

@@ -87,6 +87,18 @@ Coordinates that don't mention GitHub stay the same: the Maven group
 - **Check the next tag's publish job.** It's the first real test of the
   organization secrets or the new trusted publisher.
 
+## The Caltrain apps
+
+The Caltrain apps have riders outside the family (the KaiOS app is listed
+in OStore), so they move too, one at a time.
+
+| Repo | Status | What changes besides the transfer |
+|---|---|---|
+| `next-caltrain-pwa` | Moved 2026-12-15 | `package.json` links |
+| `next-caltrain-react` | Not yet | Its deploy uses the Workload Identity pool, which trusts only repos owned by `woodie`: widen the pool's condition to `netpresslabs` and grant `netpresslabs/next-caltrain-react` before moving, or deploys fail |
+| `next-caltrain-swift` | Not yet | Links in the store listing and its docs |
+| `next-caltrain-kotlin` | Not yet | Links in the store listing and its docs |
+
 ## What stays under woodie
 
 The scan-server family stays put: lambada, scandalous, Zouk, Huck and
