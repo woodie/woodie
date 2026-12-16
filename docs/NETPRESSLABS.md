@@ -10,6 +10,9 @@ no dependents on npm or RubyGems, no importers on pkg.go.dev, and no
 references in public code on GitHub. Breaking changes, like a new Go module
 path, only affect Woodie's own repos, so now is the cheapest time to move.
 
+New projects start in the org rather than moving later, since 2026-12-16.
+Moving the existing repos below can wait.
+
 ## How a move works
 
 GitHub's **Transfer ownership** (repo Settings → Danger Zone) keeps the

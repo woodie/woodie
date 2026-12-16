@@ -539,6 +539,10 @@ repo owner, and the name is held before someone else takes it. The plain
 `netpress` login belongs to an unrelated Brazilian agency (dormant since
 2016), so it was never an option.
 
+New projects start in the org (Woodie, 2026-12-16), as humane-rust and
+expect-rust did: create the repo there, not under `woodie`, and use
+`netpresslabs` in its paths. Moving existing repos waits.
+
 Its first repo is next-caltrain-pwa, moved 2026-12-15. The 2026-12-10
 survey found no outside users of any package, so moving now costs only
 Woodie's own repos. [`docs/NETPRESSLABS.md`](NETPRESSLABS.md) has the
