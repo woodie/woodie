@@ -72,6 +72,7 @@ imports it. The rest can move in any order.
 | `penultimate` | npm (`v*` tag) | Trusted publisher on npmjs.com; `repository` in `package.json` | lambada, next-caltrain-react, precinct-lookup |
 | `humane-ruby` | RubyGems (`gem push` from the Mac) | Gemspec homepage and source links | scandalous |
 | `rutidy` | RubyGems (`gem push` from the Mac) | Gemspec homepage and source links | humane-ruby, scandalous |
+| `humane-rust` | crates.io (`v*` tag) | No transfer: created in the org, with `repository` in `Cargo.toml` naming it; the crate name `humane` is taken, so it needs another | Nothing yet |
 
 Coordinates that don't mention GitHub stay the same: the Maven group
 `com.netpress`, the Gradle plugin id `com.netpress.kotidy`, the gem names
