@@ -75,8 +75,8 @@ imports it. The rest can move in any order.
 | `penultimate` | npm (`v*` tag) | Trusted publisher on npmjs.com; `repository` in `package.json` | lambada, next-caltrain-react, precinct-lookup |
 | `humane-ruby` | RubyGems (`gem push` from the Mac) | Gemspec homepage and source links | scandalous |
 | `rutidy` | RubyGems (`gem push` from the Mac) | Gemspec homepage and source links | humane-ruby, scandalous |
-| `humane-rust` | crates.io (`v*` tag, trusted publishing) | Nothing: created in the org and published as 0.1.0 on 2026-12-16, as `humane-rust` since `humane` is taken | Nothing yet |
-| `expect-rust` | crates.io (`v*` tag, trusted publishing) | Nothing: created in the org and published as 0.1.0 on 2026-12-16, as `expect-rust` since `expect` is taken | humane-rust (dev-dependency) |
+| `humane-rust` | crates.io (`v*` tag, trusted publishing) | Nothing: created in the org on 2026-12-16. Published as `humane-rust` since `humane` is taken; since 0.2.0 the library is named `humane` (`use humane::...`) | cujo |
+| `expect-rust` | crates.io (`v*` tag, trusted publishing) | Nothing: created in the org on 2026-12-16. Published as `expect-rust` since `expect` is taken; since 0.2.0 the library is named `expect` (`use expect::*`) | humane-rust and cujo (dev-dependency) |
 
 Coordinates that don't mention GitHub stay the same: the Maven group
 `com.netpress`, the Gradle plugin id `com.netpress.kotidy`, the gem names
